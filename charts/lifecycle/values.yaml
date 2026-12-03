@@ -435,6 +435,17 @@ buildkit:
     requests:
       cpu: "500m"
       memory: "1Gi"
+  livenessProbe:
+    initialDelaySeconds: 5
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 5
+  readinessProbe:
+    initialDelaySeconds: 5
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+    successThreshold: 1
 
 keycloak:
   enabled: true

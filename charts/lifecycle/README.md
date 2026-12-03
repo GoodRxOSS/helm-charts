@@ -1,6 +1,6 @@
 # lifecycle
 
-![Version: 0.9.14](https://img.shields.io/badge/Version-0.9.14-informational?style=flat-square)  ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)  ![AppVersion: 0.2.1](https://img.shields.io/badge/AppVersion-0.2.1-informational?style=flat-square)
+![Version: 0.9.15](https://img.shields.io/badge/Version-0.9.15-informational?style=flat-square)  ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)  ![AppVersion: 0.2.1](https://img.shields.io/badge/AppVersion-0.2.1-informational?style=flat-square)
 
 A Helm umbrella chart for full Lifecycle stack
 
@@ -40,7 +40,7 @@ buildkit:
 ```bash
 helm upgrade -i lifecycle \
   oci://ghcr.io/goodrxoss/helm-charts/lifecycle \
-  --version 0.9.14 \
+  --version 0.9.15 \
   -f values.yaml \
   -n lifecycle-app \
   --create-namespace
@@ -92,7 +92,7 @@ does not rotate an existing Keycloak client.
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://andrcuns.github.io/charts | buildkit(buildkit-service) | 1.4.0 |
+| https://andrcuns.github.io/charts | buildkit(buildkit-service) | 1.6.0 |
 | https://charts.bitnami.com/bitnami | minio(minio) | 17.0.21 |
 | https://charts.bitnami.com/bitnami | postgres(postgresql) | 15.5.19 |
 | https://charts.bitnami.com/bitnami | redis(redis) | 19.6.3 |
@@ -107,6 +107,15 @@ does not rotate an existing Keycloak client.
 | buildkit.buildkitdToml | string | `"debug = true\n[registry.\"distribution.example.com\"]\n  http = true\n  insecure = true\n[worker.oci]\n  platforms = [ \"linux/amd64\" ]\n  reservedSpace = \"60%\"\n  maxUsedSpace = \"80%\"\n  max-parallelism = 25\n"` |  |
 | buildkit.enabled | bool | `true` |  |
 | buildkit.fullnameOverride | string | `""` |  |
+| buildkit.livenessProbe.failureThreshold | int | `5` |  |
+| buildkit.livenessProbe.initialDelaySeconds | int | `5` |  |
+| buildkit.livenessProbe.periodSeconds | int | `30` |  |
+| buildkit.livenessProbe.timeoutSeconds | int | `10` |  |
+| buildkit.readinessProbe.failureThreshold | int | `3` |  |
+| buildkit.readinessProbe.initialDelaySeconds | int | `5` |  |
+| buildkit.readinessProbe.periodSeconds | int | `30` |  |
+| buildkit.readinessProbe.successThreshold | int | `1` |  |
+| buildkit.readinessProbe.timeoutSeconds | int | `10` |  |
 | buildkit.resources.requests.cpu | string | `"500m"` |  |
 | buildkit.resources.requests.memory | string | `"1Gi"` |  |
 | components.gateway.container.args | list | `[]` |  |
