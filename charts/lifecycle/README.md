@@ -107,8 +107,15 @@ does not rotate an existing Keycloak client.
 | buildkit.buildkitdToml | string | `"debug = true\n[registry.\"distribution.example.com\"]\n  http = true\n  insecure = true\n[worker.oci]\n  platforms = [ \"linux/amd64\" ]\n  reservedSpace = \"60%\"\n  maxUsedSpace = \"80%\"\n  max-parallelism = 25\n"` |  |
 | buildkit.enabled | bool | `true` |  |
 | buildkit.fullnameOverride | string | `""` |  |
-| buildkit.livenessProbe | object | `{"failureThreshold":5,"initialDelaySeconds":5,"periodSeconds":30,"timeoutSeconds":10}` | Liveness probe (`buildctl debug workers`). The upstream 1s timeout is too tight for a daemon under heavy parallel build load: a slow but healthy buildkitd gets restarted, killing every in-flight build on the pod. |
-| buildkit.readinessProbe | object | `{"failureThreshold":3,"initialDelaySeconds":5,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | Readiness probe (`buildctl debug workers`). |
+| buildkit.livenessProbe.failureThreshold | int | `5` |  |
+| buildkit.livenessProbe.initialDelaySeconds | int | `5` |  |
+| buildkit.livenessProbe.periodSeconds | int | `30` |  |
+| buildkit.livenessProbe.timeoutSeconds | int | `10` |  |
+| buildkit.readinessProbe.failureThreshold | int | `3` |  |
+| buildkit.readinessProbe.initialDelaySeconds | int | `5` |  |
+| buildkit.readinessProbe.periodSeconds | int | `30` |  |
+| buildkit.readinessProbe.successThreshold | int | `1` |  |
+| buildkit.readinessProbe.timeoutSeconds | int | `10` |  |
 | buildkit.resources.requests.cpu | string | `"500m"` |  |
 | buildkit.resources.requests.memory | string | `"1Gi"` |  |
 | components.gateway.container.args | list | `[]` |  |

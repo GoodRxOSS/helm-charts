@@ -435,15 +435,11 @@ buildkit:
     requests:
       cpu: "500m"
       memory: "1Gi"
-  # -- Liveness probe (`buildctl debug workers`). The upstream 1s timeout is
-  # too tight for a daemon under heavy parallel build load: a slow but healthy
-  # buildkitd gets restarted, killing every in-flight build on the pod.
   livenessProbe:
     initialDelaySeconds: 5
     periodSeconds: 30
     timeoutSeconds: 10
     failureThreshold: 5
-  # -- Readiness probe (`buildctl debug workers`).
   readinessProbe:
     initialDelaySeconds: 5
     periodSeconds: 30
