@@ -1,6 +1,6 @@
 # lifecycle
 
-![Version: 0.9.14](https://img.shields.io/badge/Version-0.9.14-informational?style=flat-square)  ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)  ![AppVersion: 0.2.1](https://img.shields.io/badge/AppVersion-0.2.1-informational?style=flat-square)
+![Version: 0.9.15](https://img.shields.io/badge/Version-0.9.15-informational?style=flat-square)  ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)  ![AppVersion: 0.2.1](https://img.shields.io/badge/AppVersion-0.2.1-informational?style=flat-square)
 
 A Helm umbrella chart for full Lifecycle stack
 
@@ -40,7 +40,7 @@ buildkit:
 ```bash
 helm upgrade -i lifecycle \
   oci://ghcr.io/goodrxoss/helm-charts/lifecycle \
-  --version 0.9.14 \
+  --version 0.9.15 \
   -f values.yaml \
   -n lifecycle-app \
   --create-namespace
@@ -92,7 +92,7 @@ does not rotate an existing Keycloak client.
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://andrcuns.github.io/charts | buildkit(buildkit-service) | 1.4.0 |
+| https://andrcuns.github.io/charts | buildkit(buildkit-service) | 1.6.0 |
 | https://charts.bitnami.com/bitnami | minio(minio) | 17.0.21 |
 | https://charts.bitnami.com/bitnami | postgres(postgresql) | 15.5.19 |
 | https://charts.bitnami.com/bitnami | redis(redis) | 19.6.3 |
@@ -107,6 +107,8 @@ does not rotate an existing Keycloak client.
 | buildkit.buildkitdToml | string | `"debug = true\n[registry.\"distribution.example.com\"]\n  http = true\n  insecure = true\n[worker.oci]\n  platforms = [ \"linux/amd64\" ]\n  reservedSpace = \"60%\"\n  maxUsedSpace = \"80%\"\n  max-parallelism = 25\n"` |  |
 | buildkit.enabled | bool | `true` |  |
 | buildkit.fullnameOverride | string | `""` |  |
+| buildkit.livenessProbe | object | `{"failureThreshold":5,"initialDelaySeconds":5,"periodSeconds":30,"timeoutSeconds":10}` | Liveness probe (`buildctl debug workers`). The upstream 1s timeout is too tight for a daemon under heavy parallel build load: a slow but healthy buildkitd gets restarted, killing every in-flight build on the pod. |
+| buildkit.readinessProbe | object | `{"failureThreshold":3,"initialDelaySeconds":5,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | Readiness probe (`buildctl debug workers`). |
 | buildkit.resources.requests.cpu | string | `"500m"` |  |
 | buildkit.resources.requests.memory | string | `"1Gi"` |  |
 | components.gateway.container.args | list | `[]` |  |
